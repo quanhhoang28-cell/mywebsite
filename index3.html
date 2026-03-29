@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trường THPT Quỳnh Lưu 1 - Nghệ An</title>
+    <style>
+        /* --- 1. CẤU HÌNH CHUNG --- */
+        :root {
+            --primary-color: #a01d22; /* Màu đỏ truyền thống của trường */
+            --secondary-color: #f1c40f; /* Màu vàng thương hiệu */
+            --text-color: #333;
+            --bg-body: #f8f9fa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-body);
+        }
+
+        /* --- 2. HEADER & LOGO --- */
+        header {
+            background-color: white;
+            padding: 20px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 1200px;
+        }
+
+        .logo { width: 90px; height: auto; }
+
+        .school-name {
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        /* --- 3. MENU ĐIỀU HƯỚNG & DROPDOWN --- */
+        nav {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li { position: relative; }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        /* Menu con (Dropdown) */
+        .dropdown {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown a {
+            color: #333 !important;
+            padding: 12px 20px !important;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+
+        .dropdown a:hover {
+            background-color: #f8f9fa !important;
+            color: var(--primary-color) !important;
+        }
+
+        nav ul li:hover .dropdown { display: block; }
+
+        /* --- 4. BANNER --- */
+       .banner {
+            width: 100%;
+            height: 400px;
+            background-image: url("ql1school.png"); /* Thay bằng link ảnh trường thực tế */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .banner-caption {
+            background: rgba(160, 29, 34, 0.8);
+            color: white;
+            padding: 15px 5%;
+            width: 100%;
+        }
+
+        /* --- 5. NỘI DUNG CHÍNH --- */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            min-height: 600px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        /* Hiệu ứng ẩn/hiện trang */
+        section { display: none; animation: fadeIn 0.6s ease; }
+        section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 6px solid var(--secondary-color);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* --- 6. FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 5%;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-info h3 {
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .footer-info p { margin-bottom: 10px; font-size: 14px; opacity: 0.9; }
+
+        /* Responsive cho Mobile */
+        @media (max-width: 768px) {
+            nav ul { flex-direction: column; }
+            .dropdown { position: static; box-shadow: none; width: 100%; padding-left: 20px; }
+            .school-name { font-size: 20px; }
+        }
+		
+        .slider {
+            width: 450px;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            margin: 50px auto;
+            border-radius: 10px;
+        }
+
+        .slides {
+            display: flex;
+            width: 370%;
+            animation: slide 9s infinite;
+        }
+
+        .slides img {
+            width: 600px;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        @keyframes slide {
+            0%   { transform: translateX(0); }
+            33%  { transform: translateX(0); }
+
+            40%  { transform: translateX(-600px); }
+            66%  { transform: translateX(-600px); }
+
+            73%  { transform: translateX(-1200px); }
+            100% { transform: translateX(-1200px); }
+        }
+		.cell_img{width: 50%;}
+.cell_text{width: 50%; padding-left: 5rem;}
+.img{width: 100%; height: 100%;}
+.menu{font-size: 120%; text-decoration: none;}
+.cell{text-align: justify; padding: 1,5rem;}
+  .img1 {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin: 10px auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1 class="school-name">Trường THPT Quỳnh Lưu 1</h1>
+        </div>
+    </header>
+
+    <div class="banner">
+        <div class="banner-caption">
+            <h2 style="color:white">Hào khí Quỳnh Lưu - Tỏa sáng tương lai</h2>
+            <p>Ngôi trường Anh hùng Lao động thời kỳ đổi mới</p>
+        </div>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="javascript:void(0)" onclick="showPage('trang-chu')">Trang Chủ</a></li>
+            <li>
+                <a href="javascript:void(0)">Tuyển Sinh ▾</a>
+                <div class="dropdown">
+                    <a href="javascript:void(0)" onclick="showPage('ts-lop10')">Tuyển sinh lớp 10</a>
+                    <a href="javascript:void(0)" onclick="showPage('ts-hoc-ba')">Xét tuyển học bạ</a>
+                </div>
+            </li>
+            <li>
+                <a href="javascript:void(0)">Thành Tích ▾</a>
+                <div class="dropdown">
+                    <a href="javascript:void(0)" onclick="showPage('tt-giao-vien')">Giáo viên giỏi</a>
+                    <a href="javascript:void(0)" onclick="showPage('tt-hoc-sinh')">Học sinh xuất sắc</a>
+                </div>
+            </li>
+            <li>
+                <a href="javascript:void(0)">CLB ▾</a>
+                <div class="dropdown">
+                    <a href="javascript:void(0)" onclick="showPage('clb-the-thao')">CLB Thể Thao</a>
+                    <a href="javascript:void(0)" onclick="showPage('clb-nghe-thuat')">CLB Nghệ Thuật</a>
+                    <a href="javascript:void(0)" onclick="showPage('clb-truyen-thong')">CLB Truyền Thông</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <section id="trang-chu" class="active">
+            <h2>Giới thiệu Nhà trường</h2>
+            <p>Trường THPT Quỳnh Lưu 1 được thành lập từ những năm tháng gian khó của đất nước. Trải qua hơn nửa thế kỷ, trường đã trở thành điểm sáng của giáo dục Nghệ An.</p>
+            
+            <div class="grid-info">
+                <div class="card">
+                    <h3>Tầm nhìn</h3>
+                    <p>Xây dựng môi trường giáo dục hạnh phúc, sáng tạo và hội nhập quốc tế.</p>
+                </div>
+                <div class="card">
+                    <h3>Sứ mệnh</h3>
+                    <p>Đào tạo những thế hệ học sinh có đức, có tài, sẵn sàng cống hiến cho quê hương.</p>
+                </div>
+            </div>
+			 <h2>Hoạt động</h2>
+			 <div class="grid-info">
+            <div class="card">
+                <h4>Hoạt động chào mừng kỉ niệm 95 năm ngày thành lập Đoàn TNCS HCM (26/3/1931 – 26/3/2026)</h4>
+                <ul>
+                    <li>Giải thi đấu bóng chuyền</li>
+                    <li>Giải thi đấu kéo co</li>
+                    <li>Hội thi duyên dáng áo dài</li>
+                </ul>
+				<div class="slider">
+    <div class="slides">
+        <img src="bongchuyen.png"  alt="Ảnh 1">
+        <img src="keoco.png" alt="Ảnh 2">
+        <img src="aodai.png" alt="Ảnh 3">
+    </div>
+</div>
+            </div>
+			<div class="card">
+              <h4> LỄ PHÁT ĐỘNG “90 NGÀY ĐÊM QUYẾT TÂM ĐẠT KẾT QUẢ CAO TRONG KÌ THI TỐT NGHIỆP THPT NĂM 2026” – TRƯỜNG THPT QUỲNH LƯU 1</h4>
+			  <p>Sáng ngày 16/03/2026, Trường THPT Quỳnh Lưu 1 đã tổ chức Lễ phát động “90 ngày đêm quyết tâm đạt kết quả cao trong kì thi tốt nghiệp THPT năm 2026” với sự tham gia và hưởng ứng của Ban Giám hiệu, các thầy cô giáo, đại  diện phụ huynh 14 lớp khối 12 và toàn thể học sinh.</p>
+			  <div class="slider">
+    <div class="slides">
+        <img src="50ngay.png"  alt="Ảnh 1">
+        <img src="50ngay2.png" alt="Ảnh 2">
+		<img src="50ngay3.png" alt="Ảnh 3">
+		
+    </div>
+</div>
+			</div>
+			
+			</div>
+			 <h2>Ban giám hiệu</h2>
+            <ul>
+                <li><strong>Hiệu trưởng:</strong> Thầy Hồ Sỹ Nam Thắng</li>
+                <li><strong>Phó Hiệu trưởng:</strong> Cô Hồ Thị Sao Mai</li>
+                <li><strong>Phó Hiệu trưởng:</strong> Cô Nguyễn Thị Xuân Bằng</li>
+				<li><strong>Phó Hiệu trưởng:</strong> Thầy Hồ Đình Quỳnh</li>
+				
+            </ul>
+        </section>
+
+        <section id="ts-lop10">
+            <h2>Thông tin Tuyển sinh Lớp 10</h2>
+			<div class="grid-info">
+            <div class="card">
+			<br><br>
+                <p>Năm học 2026 - 2027, trường dự kiến tuyển sinh 650 chỉ tiêu thông qua kỳ thi chung của Sở GD&ĐT Nghệ An.</p>
+                <p><strong>Thời gian thi:</strong> Dự kiến tháng 6/2026.</p>
+                <p><strong>Môn thi:</strong> Toán, Ngữ Văn, Tiếng Anh.</p>
+				<p><strong>Thời gian nhập học:</strong>  Thường diễn ra vào đầu tháng 8 (năm 2025 là ngày 07/8).</p>
+				<p><strong>Địa điểm: </strong> Tại khuôn viên trường THPT Quỳnh Lưu 1.</p>
+				<p><strong>Hồ sơ bao gồm:</strong> Đơn xin nhập học (theo mẫu), đồng phục, và các khoản phí đầu năm.</p>
+            </div>
+			<div class="card">
+			<div class="slider">
+			 <div class="slides">
+        <img src="tuyensinh.png"  alt="Ảnh 1">
+        <img src="tuyensinh1.png" alt="Ảnh 2">
+        <img src="tuyensinh2.png" alt="Ảnh 3">
+    </div>
+	</div>
+	</div>
+	</div>
+	</section>
+
+        <section id="ts-hoc-ba">
+            <h2>Xét tuyển học bạ & Tuyển thẳng</h2>
+            <p>Áp dụng đối với học sinh đạt giải HSG cấp Tỉnh trở lên hoặc có chứng chỉ ngoại ngữ quốc tế (IELTS từ 5.5 trở lên).</p>
+        </section>
+
+        <section id="tt-giao-vien">
+            <h2>Thành tích Giáo viên</h2>
+            <p>Trường có đội ngũ giáo viên giàu kinh nghiệm với hơn 30% đạt trình độ Thạc sĩ, nhiều thầy cô là giám khảo các cuộc thi cấp Quốc gia.</p>
+        </section>
+
+        <section id="tt-hoc-sinh">
+            <h2>Học sinh xuất sắc</h2>
+			<p>Trường THPT Quỳnh Lưu 1 (Nghệ An) là đơn vị có thành tích cao trong các kỳ thi học sinh giỏi (HSG) tỉnh. Trường nổi bật với số lượng giải Nhất, Nhì cao ở các môn văn hóa (Toán, Vật lý, Văn...), khẳng định chất lượng giáo dục mũi nhọn tại địa phương.</p>
+            <div class="grid-info">
+               
+                <div class="card">
+				<br>
+                     <ul>
+                <li><strong>Thành tích nổi bật: </strong>  Trường thường xuyên có học sinh đạt thủ khoa môn Toán và giải Nhất môn Vật lý cấp tỉnh.</li>
+                <li><strong>Kỳ thi HSG tỉnh Nghệ An:</strong>Trường tham gia các kỳ thi chọn HSG lớp 12 do Sở GD&ĐT Nghệ An tổ chức, thường đạt kết quả cao trong nhóm trường THPT không chuyên của tỉnh.</li>
+                <li><strong>Hoạt động ôn luyện:</strong> Nhà trường chú trọng việc gặp mặt, động viên và rèn luyện đội ngũ học sinh giỏi từ sớm để dự thi các môn văn hóa.</li>
+				
+            </ul>
+                </div>
+				 <div class="card">
+                    <img width="450px" height="280px" src="hsg.png" alt="hsg">
+                </div>
+            </div>
+        </section>
+
+        <section id="clb-the-thao">
+            <h2>Câu lạc bộ Thể Thao (QL1 Sports)</h2>
+            <p>Nơi quy tụ các tài năng bóng đá, bóng rổ và cầu lông của trường. Thường xuyên giao lưu với các trường bạn trong huyện.</p>
+			 <tr>
+			<table>
+                <td class="cell_text">
+                    <h3>CLB Bóng đá</h3>
+                    <p>CLB thường xuyên tổ chức các giải giao lưu bóng đá hàng năm. Tạo ra sân chơi lành mạnh, giao lưu giữa các lớp.</p>
+                </td>
+                <td class="cell_img">
+                    <img src="bongda.jfif" alt="Bóng đá" class="img">
+                </td>
+            </tr>
+
+            <tr>
+                <td class="cell_img">
+                    <img src="bongchuyen.jpg" alt="Bóng chuyền" class="img">
+                </td>
+                <td class="cell_text">
+                    <h3>CLB Bóng chuyền</h3>
+                    <p>Nơi rèn luyện sức khỏe và tinh thần đồng đội qua những pha đập bóng đẹp mắt.</p>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="cell_text">
+                    <h3>CLB Bóng rổ</h3>
+                    <p>Một CLB năng động, hoạt động vào buổi chiều tối hàng ngày. Bộ môn giúp cải thiện sức khỏe và chiều cao.</p>
+                </td>
+                <td class="cell_img">
+                    <img src="bongro.jpg" alt="Bóng rổ" class="img">
+                </td>
+            </tr>
+        </table>
+        </section>
+
+        <section id="clb-nghe-thuat">
+            <h2>Câu lạc bộ Nghệ Thuật</h2>
+            <p>Tổ chức các hoạt động múa, hát, kịch và truyền thông. Là linh hồn của các buổi lễ khai giảng và 20/11.</p>
+			<table>
+			 <tr>
+			  <td width="30%"><img src="clbamnhac.jpg" class="img1" alt="Âm nhạc"></td>
+            <td width="30%"><img src="clbnhay.jpg" class="img1" alt="Nhảy"></td>
+			<<td width="30%"><img src="clbve.jpg" class="img1" alt="Vẽ"></td>
+        </tr>
+			  <tr>
+            <td colspan="3" class="content-box">
+                
+                <p>
+                    Câu lạc bộ Nghệ thuật của trường THPT Quỳnh Lưu 1 là một “vũ trụ sáng tạo” đúng nghĩa dành cho những bạn trẻ đam mê âm nhạc, hội họa và nhảy múa. Đây không chỉ là nơi để thể hiện năng khiếu mà còn là không gian để mỗi cá nhân khám phá bản thân, giải tỏa áp lực học tập và kết nối với những người cùng chung “tần số”.
+                </p>
+                <p>
+                    Ở mảng âm nhạc, các thành viên có thể thỏa sức thể hiện qua việc hát, chơi nhạc cụ hay sáng tác. Những buổi tập luyện, những lần biểu diễn trên sân khấu trường không chỉ giúp các bạn tự tin hơn mà còn tạo nên những khoảnh khắc đáng nhớ của tuổi học trò.
+                </p>
+            </td>
+        </tr>
+    </table>
+        </section>
+
+        <section id="clb-truyen-thong">
+            <h2>Câu lạc bộ Truyền thông( social media)</h2>
+			 <p>Câu lạc bộ truyền thông Quỳnh Lưu 1 chính thức được thành lập và đi vào hoạt động từ 17/11/2022 dưới sự giám sát của trường THPT Quỳnh Lưu I. Những năm đầu thành lập, Câu lạc bộ truyền thông hoạt động như một đội chuyên săn tin, viết bài, chụp ảnh với những dự án thiện nguyện của nhà trường, công tác Đoàn … tạo tiếng vang lớn trong nhiều thế hệ học sinh thời bấy giờ. CLB Truyền thông đặt mục tiêu trở thành Câu lạc bộ hàng đầu trong lĩnh vực truyền thông tại trường THPT Quỳnh Lưu I nói riêng và cộng đồng người trẻ nói chung. Đặt sứ mệnh trở thành kênh truyền thông hấp dẫn, hiệu quả. CLB cam kết mang lại những giá trị quan trọng, trở thành cộng đồng phát triển những cá nhân có niềm đam mê học hỏi, trau dồi kỹ năng, đặc biệt là trong lĩnh vực truyền thông. CLB luôn xem con người là then chốt cũng như là nền tảng. CLB sẽ luôn nỗ lực, đi theo sứ mệnh của mình hết lòng mài dũa từng cá nhân, giúp thành viên phát huy được tối đa tiềm năng của bản thân.</p>
+ <table >
+ <tr>
+
+  <td width="45%"><img src="truyenthong.png" class="img"></td>
+  <td width="45%"><img src="banchuyenmon.jpg" class="img"></td>
+ </tr>
+
+</table>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h3>LIÊN HỆ</h3>
+                <p><strong>Trường THPT Quỳnh Lưu 1</strong></p>
+                <p>📍 Địa chỉ: Khối 2, Thị trấn Cầu Giát, Quỳnh Lưu, Nghệ An</p>
+                <p>📞 Điện thoại: 0238 3864 123</p>
+                <p>✉️ Email: thpt.quynhluu1@nghean.edu.vn</p>
+            </div>
+           
+            <div class="footer-info">
+                <h3>THEO DÕI</h3>
+                <p>Fanpage: facebook.com/thptquynhluu1</p>
+                <p>Youtube: THPT Quỳnh Lưu 1 Official</p>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 30px; padding-top: 20px; font-size: 13px;">
+            © 2026 Website giới thiệu Trường THPT Quỳnh Lưu 1. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // 1. Tìm tất cả các section nội dung
+            const allSections = document.querySelectorAll('section');
+            
+            // 2. Ẩn tất cả đi
+            allSections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 3. Hiện đúng section có ID được bấm
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // 4. Tự động cuộn màn hình lên đầu phần nội dung để dễ đọc
+                const navHeight = document.querySelector('nav').offsetHeight;
+                window.scrollTo({
+                    top: targetSection.offsetTop - navHeight - 20,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>
